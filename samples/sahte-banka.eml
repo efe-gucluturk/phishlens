@@ -1,0 +1,9 @@
+From: "support@bank.com" <x@evil.test>
+Reply-To: attacker@other.test
+To: kurban@example.org
+Subject: URGENT verify your account
+Authentication-Results: mx.example.org; spf=fail; dkim=none; dmarc=fail
+Content-Type: text/html
+
+<p>Hesabiniz askiya alindi.</p>
+<a href="http://203.0.113.9/login">https://bank.com/secure</a>
