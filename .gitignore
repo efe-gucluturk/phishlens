@@ -1,5 +1,5 @@
 __pycache__/
 *.pyc
 .env
-*.eml.bak
-tests/big.eml
+*.key
+baseline.json

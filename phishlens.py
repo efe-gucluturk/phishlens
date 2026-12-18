@@ -204,7 +204,8 @@ def analyze_message(msg: EmailMessage) -> Report:
     rep.urls = sorted(defang(u) for u in seen)[:50]
 
     low = (str(msg.get("Subject", "")) + " " + text + " " + re.sub(r"<[^>]+>", " ", html)).lower()
-    hits = [w for w in URGENCY if w in low]
+    neg = re.sub(r"\b\w+\s+(değil|degil|yok|gerekmiyor)\b", " ", low)  # 'acil değil' gibi olumsuzlamalar aciliyet sayılmaz
+    hits = [w for w in URGENCY if w in neg]
     if hits:
         rep.add("urgency", min(15, 5 * len(hits)), "Aciliyet/korku dili: " + ", ".join(hits[:5]))
 

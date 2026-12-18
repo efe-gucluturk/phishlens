@@ -45,6 +45,11 @@ class Tests(unittest.TestCase):
     def rules(self, raw):
         return {f.rule for f in parse(raw).findings}
 
+    def test_negated_urgency_not_flagged(self):
+        raw = b"From: a@example.com\nTo: b@example.org\nSubject: Fatura\nContent-Type: text/plain\n\nFaturaniz hazir. Acil degil, ayin 25ine kadar odeyebilirsiniz.\n"
+        r = pl.analyze_message(BytesParser(policy=policy.default).parsebytes(raw))
+        self.assertFalse(any(f.rule == "urgency" for f in r.findings))
+
     def test_clean_mail_is_low_risk(self):
         r = parse(GOOD)
         self.assertEqual(r.verdict, "DÜŞÜK RİSK")
